@@ -76,14 +76,23 @@ fn bearer(user_id: i32) -> String {
 }
 
 #[tokio::test]
-async fn health_reports_database_down_and_sets_security_headers() {
+async fn health_never_touches_database_and_sets_security_headers() {
+    // The pool points nowhere: a DB query here would fail or hang.
     let (status, headers, body) =
         send(req(Method::GET, "/health").body(Body::empty()).unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["status"], "OK");
+    assert_eq!(body["database"], "unchecked");
+    assert_eq!(headers[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    assert_eq!(headers[header::X_FRAME_OPTIONS], "DENY");
+}
+
+#[tokio::test]
+async fn database_check_reports_database_down() {
+    let (status, _, body) = send(req(Method::GET, "/health/db").body(Body::empty()).unwrap()).await;
     assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
     assert_eq!(body["status"], "UNAVAILABLE");
     assert_eq!(body["database"], "down");
-    assert_eq!(headers[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
-    assert_eq!(headers[header::X_FRAME_OPTIONS], "DENY");
 }
 
 #[tokio::test]
