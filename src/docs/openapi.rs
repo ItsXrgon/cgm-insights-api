@@ -21,6 +21,7 @@ use crate::dto::{
     ),
     paths(
         crate::handlers::health::health_check,
+        crate::handlers::health::database_check,
         crate::handlers::api_info::api_info,
         crate::handlers::auth::signup,
         crate::handlers::auth::login,

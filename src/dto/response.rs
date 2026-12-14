@@ -24,7 +24,7 @@ impl<T> DataResponse<T> {
 pub struct HealthResponse {
     /// `OK` or `UNAVAILABLE`
     pub status: &'static str,
-    /// `up` or `down`
+    /// `up` or `down` (`/health/db`), `unchecked` (`/health`)
     pub database: &'static str,
     pub timestamp: i64,
 }

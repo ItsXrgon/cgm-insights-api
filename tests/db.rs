@@ -357,7 +357,7 @@ async fn end_to_end_api_flow() {
         }
     };
 
-    let (status, _) = call(Method::GET, "/health", None, None).await;
+    let (status, _) = call(Method::GET, "/health/db", None, None).await;
     assert_eq!(status, StatusCode::OK);
 
     let username = unique("e2e");

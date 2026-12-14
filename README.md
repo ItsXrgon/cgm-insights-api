@@ -128,7 +128,8 @@ On Fly, `fly.toml` turns auto-stop off and one machine is enough (`fly scale cou
 | `GET`    | `/api/cgm`            | yes  | Credential CRUD (see above) |
 | `GET`    | `/api/account/export` | yes  | Everything stored for the account (CGM passwords excluded) |
 | `DELETE` | `/api/account`        | yes  | Deletes the account and all its data; body `{"password": "..."}` |
-| `GET`    | `/health`             | no   | `200` when the database answers, else `503` |
+| `GET`    | `/health`             | no   | Liveness, used by Fly. Never queries the database, so Neon can suspend |
+| `GET`    | `/health/db`          | no   | `200` when the database answers, else `503`. Wakes Neon; don't poll it |
 
 ## Errors
 
