@@ -1646,9 +1646,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libre_link_up_api_client"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34898ae9b28a2808b1b17cbf5f3fcb3c5e5952cd2be0b53bc9bf8b99053599fe"
+checksum = "e054f0f5299e7814884481194dd957be68ee6e25f7d9861e9cefdb4894b3da04"
 dependencies = [
  "chrono",
  "reqwest 0.13.2",
